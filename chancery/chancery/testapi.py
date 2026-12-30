@@ -48,12 +48,10 @@ class Definition:
         output = output + ");"
         return output
 
-    def all(self):
-        """ Return all informations on a snippet. """
-        output = ''
-        output = f"{self.describe()}\n"
-        output = output + f"{self.display_syntax()}\n"
-        return output
+    def all(self, include_args=True):
+        """Return the comment and command on separate lines."""
+        command = self.display_syntax() if include_args else self.display_command()
+        return f"{self.describe()}\n{command}\n"
 
 
 class testAPI:
