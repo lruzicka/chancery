@@ -621,8 +621,7 @@ class Application:
         if data and not self.comments_on and not self.args_on:
             self.put_into_text(data.display_command())
         elif data and not self.args_on:
-            self.put_into_text(data.describe())
-            self.put_into_text(data.display_command())
+            self.put_into_text(data.all(include_args=False))
         elif data and not self.comments_on:
             self.put_into_text(data.display_syntax())
         elif data:
